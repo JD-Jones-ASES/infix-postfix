@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expression Parser | Infix to Postfix Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="neural-grid"></div>
+    <div class="circuit-overlay"></div>
+    
+    <div class="container">
+        <header class="neural-header">
+            <div class="ai-badge">
+                <div class="pulse-ring"></div>
+                <div class="ai-core"></div>
+            </div>
+            <h1 class="neural-title">
+                <span class="title-main">INFIX-POSTFIX</span>
+                <span class="title-sub">EXPRESSION PARSER</span>
+            </h1>
+            <p class="subtitle">Mathematical Expression Analysis System</p>
+            <div class="system-status">
+                <span class="status-indicator active"></span>
+                <span class="status-text">SYSTEM ONLINE</span>
+            </div>
+        </header>
+
+        <main class="neural-main">
+            <section class="input-module">
+                <div class="module-header">
+                    <div class="module-icon">⚡</div>
+                    <h3>INPUT PARSER</h3>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="infixInput" placeholder="ENTER MATHEMATICAL EXPRESSION..." class="neural-input">
+                    <button id="convertBtn" class="btn btn-primary">
+                        <span class="btn-text">PARSE</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+                <div class="error-message" id="errorMessage"></div>
+            </section>
+
+            <section class="conversion-module" id="conversionSection" style="display: none;">
+                <div class="module-header">
+                    <div class="module-icon">🔄</div>
+                    <h3>CONVERSION MATRIX</h3>
+                </div>
+                <div class="expression-display">
+                    <div class="expression-row">
+                        <div class="data-label">
+                            <span class="label-text">INFIX</span>
+                            <div class="label-circuit"></div>
+                        </div>
+                        <div class="expression-container">
+                            <span id="infixDisplay" class="expression"></span>
+                        </div>
+                    </div>
+                    <div class="expression-row">
+                        <div class="data-label">
+                            <span class="label-text">POSTFIX</span>
+                            <div class="label-circuit"></div>
+                        </div>
+                        <div class="expression-container">
+                            <span id="postfixDisplay" class="expression"></span>
+                        </div>
+                    </div>
+                </div>
+                <button id="resolveBtn" class="btn btn-secondary">
+                    <span class="btn-text">INITIALIZE RESOLVER</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </section>
+
+            <section class="resolution-module" id="resolutionSection" style="display: none;">
+                <div class="module-header">
+                    <div class="module-icon">🧠</div>
+                    <h3>NEURAL STACK PROCESSOR</h3>
+                </div>
+                <div class="processor-grid">
+                    <div class="stack-unit">
+                        <div class="unit-header">
+                            <span class="unit-title">MEMORY STACK</span>
+                            <div class="unit-indicators">
+                                <div class="indicator active"></div>
+                                <div class="indicator active"></div>
+                                <div class="indicator"></div>
+                            </div>
+                        </div>
+                        <div class="stack-chamber">
+                            <div id="stackDisplay" class="stack"></div>
+                        </div>
+                    </div>
+                    <div class="expression-unit">
+                        <div class="unit-header">
+                            <span class="unit-title">TOKEN STREAM</span>
+                            <div class="unit-indicators">
+                                <div class="indicator active"></div>
+                                <div class="indicator"></div>
+                                <div class="indicator"></div>
+                            </div>
+                        </div>
+                        <div class="expression-chamber">
+                            <div id="currentExpression" class="current-expression"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="neural-log">
+                    <div class="log-header">
+                        <span>PROCESSING LOG</span>
+                        <div class="log-pulse"></div>
+                    </div>
+                    <div id="stepDescription" class="step-description">Awaiting neural processing initialization...</div>
+                </div>
+                <div class="control-panel">
+                    <button id="nextStepBtn" class="btn btn-accent">
+                        <span class="btn-text">EXECUTE STEP</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button id="resetBtn" class="btn btn-outline">
+                        <span class="btn-text">SYSTEM RESET</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+                <div class="result-chamber" id="finalResult" style="display: none;">
+                    <div class="result-header">
+                        <span class="result-label">COMPUTATION COMPLETE</span>
+                        <div class="success-pulse"></div>
+                    </div>
+                    <div class="result-display">
+                        <span id="resultValue" class="result-value"></span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="neural-footer">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>SYSTEM DOCUMENTATION</h4>
+                    <div class="doc-list">
+                        <div class="doc-item">
+                            <span class="doc-icon">→</span>
+                            <span><strong>Infix notation:</strong> Standard mathematical notation (e.g., 5 + 3)</span>
+                        </div>
+                        <div class="doc-item">
+                            <span class="doc-icon">→</span>
+                            <span><strong>Postfix notation:</strong> Operators follow operands (e.g., 5 3 +)</span>
+                        </div>
+                        <div class="doc-item">
+                            <span class="doc-icon">→</span>
+                            <span><strong>Resolution:</strong> Stack-based evaluation protocol</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>PROJECT RESOURCES</h4>
+                    <div class="resource-links">
+                        <a href="https://github.com/jd-jones-ases/infix-postfix" class="resource-link" target="_blank">
+                            <span class="link-icon">⚡</span>
+                            <span>GitHub Repository</span>
+                        </a>
+                        <a href="https://www.paypal.com/paypalme/jdjonestexas" class="resource-link" target="_blank">
+                            <span class="link-icon">💎</span>
+                            <span>Support Development</span>
+                        </a>
+                    </div>
+                    <div class="patronage-note">
+                        <p><em>Neural processing requires continuous optimization.</em></p>
+                        <p><strong>Support never expected, but always appreciated.</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="system-info">
+                    <span>INFIX-POSTFIX EXPRESSION PARSER v0.1</span>
+                    <span class="separator">|</span>
+                    <span>HUMAN-AI DESIGN</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
