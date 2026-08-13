@@ -1,191 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expression Parser | Infix to Postfix Converter</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-    <div class="neural-grid"></div>
-    <div class="circuit-overlay"></div>
-    
-    <div class="container">
-        <header class="neural-header">
-            <div class="ai-badge">
-                <div class="pulse-ring"></div>
-                <div class="ai-core"></div>
-            </div>
-            <h1 class="neural-title">
-                <span class="title-main">INFIX-POSTFIX</span>
-                <span class="title-sub">EXPRESSION PARSER</span>
-            </h1>
-            <p class="subtitle">Mathematical Expression Analysis System</p>
-            <div class="system-status">
-                <span class="status-indicator active"></span>
-                <span class="status-text">SYSTEM ONLINE</span>
-            </div>
-        </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Watch Dijkstra's shunting-yard algorithm convert infix expressions to postfix, then evaluate them on a stack."
+    />
+    <title>The Shunting Yard</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true">
+      <div class="sky"></div>
+      <div class="haze"></div>
+      <svg class="landscape" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a2218" />
+            <stop offset="100%" stop-color="#14100c" />
+          </linearGradient>
+          <linearGradient id="rail-shine" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c4b8a0" />
+            <stop offset="100%" stop-color="#6a6254" />
+          </linearGradient>
+          <radialGradient id="lamp-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(232, 176, 86, 0.9)" />
+            <stop offset="100%" stop-color="transparent" />
+          </radialGradient>
+        </defs>
 
-        <main class="neural-main">
-            <section class="input-module">
-                <div class="module-header">
-                    <div class="module-icon">⚡</div>
-                    <h3>INPUT PARSER</h3>
-                </div>
-                <div class="input-group">
-                    <input type="text" id="infixInput" placeholder="ENTER MATHEMATICAL EXPRESSION..." class="neural-input">
-                    <button id="convertBtn" class="btn btn-primary">
-                        <span class="btn-text">PARSE</span>
-                        <div class="btn-glow"></div>
-                    </button>
-                </div>
-                <div class="error-message" id="errorMessage"></div>
-            </section>
+        <circle class="moon" cx="980" cy="96" r="26" />
+        <circle class="moon-glow" cx="980" cy="96" r="70" fill="url(#lamp-glow)" />
 
-            <section class="conversion-module" id="conversionSection" style="display: none;">
-                <div class="module-header">
-                    <div class="module-icon">🔄</div>
-                    <h3>CONVERSION MATRIX</h3>
-                </div>
-                <div class="expression-display">
-                    <div class="expression-row">
-                        <div class="data-label">
-                            <span class="label-text">INFIX</span>
-                            <div class="label-circuit"></div>
-                        </div>
-                        <div class="expression-container">
-                            <span id="infixDisplay" class="expression"></span>
-                        </div>
-                    </div>
-                    <div class="expression-row">
-                        <div class="data-label">
-                            <span class="label-text">POSTFIX</span>
-                            <div class="label-circuit"></div>
-                        </div>
-                        <div class="expression-container">
-                            <span id="postfixDisplay" class="expression"></span>
-                        </div>
-                    </div>
-                </div>
-                <button id="resolveBtn" class="btn btn-secondary">
-                    <span class="btn-text">INITIALIZE RESOLVER</span>
-                    <div class="btn-glow"></div>
-                </button>
-            </section>
+        <g class="hills" fill="url(#ground)">
+          <path d="M0 430 C 180 360, 340 470, 540 400 C 740 330, 920 430, 1200 360 L 1200 800 L 0 800 Z" />
+        </g>
 
-            <section class="resolution-module" id="resolutionSection" style="display: none;">
-                <div class="module-header">
-                    <div class="module-icon">🧠</div>
-                    <h3>NEURAL STACK PROCESSOR</h3>
-                </div>
-                <div class="processor-grid">
-                    <div class="stack-unit">
-                        <div class="unit-header">
-                            <span class="unit-title">MEMORY STACK</span>
-                            <div class="unit-indicators">
-                                <div class="indicator active"></div>
-                                <div class="indicator active"></div>
-                                <div class="indicator"></div>
-                            </div>
-                        </div>
-                        <div class="stack-chamber">
-                            <div id="stackDisplay" class="stack"></div>
-                        </div>
-                    </div>
-                    <div class="expression-unit">
-                        <div class="unit-header">
-                            <span class="unit-title">TOKEN STREAM</span>
-                            <div class="unit-indicators">
-                                <div class="indicator active"></div>
-                                <div class="indicator"></div>
-                                <div class="indicator"></div>
-                            </div>
-                        </div>
-                        <div class="expression-chamber">
-                            <div id="currentExpression" class="current-expression"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="neural-log">
-                    <div class="log-header">
-                        <span>PROCESSING LOG</span>
-                        <div class="log-pulse"></div>
-                    </div>
-                    <div id="stepDescription" class="step-description">Awaiting neural processing initialization...</div>
-                </div>
-                <div class="control-panel">
-                    <button id="nextStepBtn" class="btn btn-accent">
-                        <span class="btn-text">EXECUTE STEP</span>
-                        <div class="btn-glow"></div>
-                    </button>
-                    <button id="resetBtn" class="btn btn-outline">
-                        <span class="btn-text">SYSTEM RESET</span>
-                        <div class="btn-glow"></div>
-                    </button>
-                </div>
-                <div class="result-chamber" id="finalResult" style="display: none;">
-                    <div class="result-header">
-                        <span class="result-label">COMPUTATION COMPLETE</span>
-                        <div class="success-pulse"></div>
-                    </div>
-                    <div class="result-display">
-                        <span id="resultValue" class="result-value"></span>
-                    </div>
-                </div>
-            </section>
-        </main>
+        <g class="signal">
+          <rect x="178" y="268" width="8" height="210" fill="#3a342c" />
+          <rect x="164" y="248" width="36" height="72" rx="4" fill="#241e18" />
+          <circle class="lamp red" cx="182" cy="266" r="7" />
+          <circle class="lamp amber" cx="182" cy="286" r="7" />
+          <circle class="lamp green" cx="182" cy="306" r="7" />
+        </g>
 
-        <footer class="neural-footer">
-            <div class="footer-grid">
-                <div class="footer-section">
-                    <h4>SYSTEM DOCUMENTATION</h4>
-                    <div class="doc-list">
-                        <div class="doc-item">
-                            <span class="doc-icon">→</span>
-                            <span><strong>Infix notation:</strong> Standard mathematical notation (e.g., 5 + 3)</span>
-                        </div>
-                        <div class="doc-item">
-                            <span class="doc-icon">→</span>
-                            <span><strong>Postfix notation:</strong> Operators follow operands (e.g., 5 3 +)</span>
-                        </div>
-                        <div class="doc-item">
-                            <span class="doc-icon">→</span>
-                            <span><strong>Resolution:</strong> Stack-based evaluation protocol</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4>PROJECT RESOURCES</h4>
-                    <div class="resource-links">
-                        <a href="https://github.com/jd-jones-ases/infix-postfix" class="resource-link" target="_blank">
-                            <span class="link-icon">⚡</span>
-                            <span>GitHub Repository</span>
-                        </a>
-                        <a href="https://www.paypal.com/paypalme/jdjonestexas" class="resource-link" target="_blank">
-                            <span class="link-icon">💎</span>
-                            <span>Support Development</span>
-                        </a>
-                    </div>
-                    <div class="patronage-note">
-                        <p><em>Neural processing requires continuous optimization.</em></p>
-                        <p><strong>Support never expected, but always appreciated.</strong></p>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="system-info">
-                    <span>INFIX-POSTFIX EXPRESSION PARSER v0.1</span>
-                    <span class="separator">|</span>
-                    <span>HUMAN-AI DESIGN</span>
-                </div>
-            </div>
-        </footer>
+        <g class="water-tower" fill="#2c261e">
+          <rect x="1008" y="340" width="10" height="120" />
+          <rect x="1044" y="340" width="10" height="120" />
+          <ellipse cx="1031" cy="336" rx="32" ry="16" fill="#3a3228" />
+          <path d="M1000 336 L 1031 292 L 1062 336 Z" fill="#4a4034" />
+        </g>
+
+        <path fill="url(#ground)" d="M0 520 C 200 470, 380 560, 600 500 C 820 440, 980 540, 1200 480 L 1200 800 L 0 800 Z" />
+
+        <g class="ties" stroke="#3d3428" stroke-width="10">
+          <line x1="40" y1="620" x2="1160" y2="620" />
+          <line x1="40" y1="648" x2="1160" y2="648" />
+          <line x1="40" y1="676" x2="1160" y2="676" />
+          <line x1="40" y1="704" x2="1160" y2="704" />
+          <line x1="40" y1="732" x2="1160" y2="732" />
+          <line x1="40" y1="760" x2="1160" y2="760" />
+        </g>
+
+        <g class="rails" stroke="url(#rail-shine)" stroke-width="5" fill="none">
+          <path d="M0 610 C 280 590, 520 650, 780 620 C 980 598, 1100 640, 1200 630" />
+          <path d="M0 634 C 280 614, 520 674, 780 644 C 980 622, 1100 664, 1200 654" />
+          <path class="siding-rail" d="M420 622 C 520 540, 620 500, 760 488" />
+          <path class="siding-rail" d="M432 646 C 532 564, 632 524, 772 512" />
+        </g>
+      </svg>
+      <div class="embers">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
     </div>
 
-    <script src="script.js"></script>
-</body>
+    <a class="skip-link" href="#app">Skip to content</a>
+
+    <div id="app" class="app">
+      <header class="masthead">
+        <p class="eyebrow">Infix to postfix</p>
+        <h1>The Shunting Yard</h1>
+        <p class="lede">
+          Dijkstra named the algorithm after a railroad yard. Numbers ride the output track.
+          Operators wait on a siding until precedence says they may leave.
+        </p>
+      </header>
+
+      <main>
+        <section class="panel" aria-labelledby="input-title">
+          <h2 id="input-title" class="panel-title">Expression</h2>
+          <form id="parse-form" class="parse-form">
+            <label class="visually-hidden" for="expression">Mathematical expression</label>
+            <div class="input-row">
+              <input
+                id="expression"
+                name="expression"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                autocapitalize="off"
+                enterkeyhint="go"
+                placeholder="3 + 4 * 2"
+              />
+              <button id="parse-btn" class="btn primary" type="submit">Parse</button>
+            </div>
+          </form>
+
+          <div id="examples" class="chip-row" aria-label="Example expressions"></div>
+          <div id="keypad" class="chip-row keypad" aria-label="Insert token"></div>
+
+          <fieldset class="fieldset">
+            <legend>Angles for sin, cos, tan</legend>
+            <div id="angle-group" class="choice-grid choice-grid-compact"></div>
+          </fieldset>
+
+          <p id="error" class="error" hidden></p>
+        </section>
+
+        <section id="view-yard" class="panel view" hidden aria-labelledby="yard-title">
+          <div class="yard-top">
+            <h2 id="yard-title" class="phase-label">
+              <span id="phase-text">Conversion</span>
+              <span id="progress" class="progress">1 / 1</span>
+            </h2>
+            <button id="copy-btn" class="btn ghost" type="button">Copy postfix</button>
+          </div>
+
+          <p class="postfix-line">
+            <span>Postfix</span>
+            <code id="postfix-text"></code>
+          </p>
+
+          <div id="convert-yard" class="yard">
+            <div class="track">
+              <h3>Input</h3>
+              <div id="convert-unread" class="cars"></div>
+            </div>
+            <div class="track siding">
+              <h3>Siding</h3>
+              <div id="convert-stack" class="cars stack-cars"></div>
+            </div>
+            <div class="track">
+              <h3>Output</h3>
+              <div id="convert-output" class="cars"></div>
+            </div>
+          </div>
+
+          <div id="eval-yard" class="yard" hidden>
+            <div class="track">
+              <h3>Remaining</h3>
+              <div id="eval-unread" class="cars"></div>
+            </div>
+            <div class="track siding">
+              <h3>Value stack</h3>
+              <div id="eval-stack" class="cars stack-cars"></div>
+            </div>
+          </div>
+
+          <p id="log" class="log" aria-live="polite">Ready.</p>
+
+          <div class="controls">
+            <button id="step-btn" class="btn primary" type="button">Step</button>
+            <button id="play-btn" class="btn ghost" type="button">Play</button>
+            <button id="finish-btn" class="btn ghost" type="button">Finish</button>
+            <button id="reset-btn" class="btn ghost" type="button">Reset</button>
+          </div>
+
+          <div id="result" class="result" hidden>
+            <span>Result</span>
+            <strong id="result-value"></strong>
+          </div>
+
+          <p class="kbd-hint">Enter parses. Right arrow steps. Space plays. Escape resets.</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Open-source math tool. MIT License.</p>
+        <p>
+          Infix writes operators between values, as in <code>3 + 4 × 2</code>.
+          Postfix writes them after, as in <code>3 4 2 × +</code>, so a stack can evaluate
+          without parentheses. Unary minus appears as <code>neg</code>.
+        </p>
+      </footer>
+    </div>
+
+    <div id="live" class="visually-hidden" aria-live="polite"></div>
+
+    <script src="math.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>
