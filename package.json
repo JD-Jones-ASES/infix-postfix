@@ -1,0 +1,9 @@
+{
+  "name": "infix-postfix",
+  "private": true,
+  "description": "A shunting-yard visualizer for converting infix expressions to postfix and evaluating them.",
+  "scripts": {
+    "test": "node --test test/math.test.js",
+    "start": "python3 -m http.server 8080"
+  }
+}
